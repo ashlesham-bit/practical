@@ -1,25 +1,24 @@
-import logo from './logo.svg';
-import './App.css';
-
+import { useState } from 'react';
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
-}
+    const [num1,setNum1] = useState(0);
+    const [num2,setNum2] = useState(0);
+    const [sum,setSum] = useState(0);
 
+    const add =()=> {
+      const a = parseFloat(num1)
+      const b = parseFloat(num2)
+      setSum(a+b)
+    }
+    
+return (
+  <div>
+    <h1>Addition of two numbers</h1>
+    Enter Number : <input type="number" value={num1} onChange={(e)=>setNum1(e.target.value)}/> <br/>
+    Enter number : <input type="number" value={num2} onChange={(e)=>setNum2(e.target.value)}/> <br/>
+    <button onClick={add}>Addition</button>
+    {sum !== null && <p>Sum = {sum}</p>}
+
+  </div>
+);
+}
 export default App;
